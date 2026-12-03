@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mini App</title>
+    <!-- مكتبة تليجرام الرسمية - ضرورية جداً -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <i class="fas fa-robot"></i>
+            <h1>مرحباً بك في التطبيق</h1>
+        </div>
+
+        <div class="content">
+            <p>للبدء في استخدام الخدمات، يرجى الضغط على الزر في الأسفل لتفعيل البوت.</p>
+        </div>
+    </div>
+
+    <script>
+        // تهيئة تطبيق تليجرام
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand(); // لجعل التطبيق يفتح بكامل الشاشة
+
+        // تخصيص الزر الرئيسي الذي يظهر في أسفل تليجرام
+        tg.MainButton.text = "تفعيل البوت الآن ✅";
+        tg.MainButton.show();
+        tg.MainButton.assertTrueColor = true;
+
+        // عند الضغط على الزر الرئيسي
+        tg.MainButton.onClick(() => {
+            // إرسال بيانات للبوت (هذه هي اللحظة التي يعرف فيها البوت أن المستخدم ضغط)
+            tg.sendData("activate_service");
+            
+            // إغلاق الـ Mini App بعد الإرسال
+            tg.close();
+        });
+    </script>
+</body>
+</html>
