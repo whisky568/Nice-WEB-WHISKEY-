@@ -1,0 +1,291 @@
+/* Variables - الهوية البصرية لتليجرام */
+:root {
+    --tg-blue: #24A1DE;
+    --tg-dark-blue: #1c82b3;
+    --tg-text: #222222;
+    --tg-gray: #707579;
+    --tg-light-bg: #f4f4f4;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--tg-text);
+    background-color: var(--white);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+}
+
+.nav-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--tg-blue);
+}
+
+.logo img {
+    width: 30px;
+    margin-left: 10px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--tg-text);
+    margin: 0 15px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: var(--tg-blue);
+}
+
+.btn-login {
+    text-decoration: none;
+    color: var(--tg-blue);
+    border: 1px solid var(--tg-blue);
+    padding: 5px 20px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.btn-login:hover {
+    background: var(--tg-blue);
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    padding: 100px 0;
+    background: linear-gradient(to bottom, #ffffff, #f0f8ff);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-text h1 {
+    font-size: 56px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-text p {
+    font-size: 20px;
+    color: var(--tg-gray);
+    margin-bottom: 30px;
+}
+
+.hero-btns .btn-primary {
+    text-decoration: none;
+    background: var(--tg-blue);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 18px;
+    display: inline-block;
+    margin-left: 15px;
+}
+
+.hero-btns .btn-secondary {
+    text-decoration: none;
+    color: var(--tg-blue);
+    font-size: 18px;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 400px;
+}
+
+.floating {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Features Section */
+.features {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    text-align: center;
+    padding: 30px;
+    border-radius: 15px;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-card i {
+    font-size: 40px;
+    color: var(--tg-blue);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--tg-gray);
+}
+
+/* Download Section */
+.download-section {
+    padding: 80px 0;
+    background-color: var(--tg-light-bg);
+    text-align: center;
+}
+
+.download-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.download-item {
+    text-decoration: none;
+    background: white;
+    color: var(--tg-text);
+    padding: 20px 40px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 150px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: all 0.3s;
+}
+
+.download-item i {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--tg-blue);
+}
+
+.download-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+/* Footer */
+.footer {
+    padding: 50px 0;
+    background: #fff;
+    border-top: 1px solid #eee;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+}
+
+.footer-logo img {
+    width: 25px;
+    margin-left: 10px;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+}
+
+.footer-links li a {
+    text-decoration: none;
+    color: var(--tg-gray);
+    margin: 0 10px;
+}
+
+.social-icons a {
+    color: var(--tg-gray);
+    font-size: 20px;
+    margin-right: 15px;
+}
+
+.copyright {
+    text-align: center;
+    color: var(--tg-gray);
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .nav-links {
+        display: none;
+    }
+    .hero-text h1 {
+        font-size: 40px;
+    }
+}
