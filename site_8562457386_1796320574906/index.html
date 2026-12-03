@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جاري فتح البوت...</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="loader-container">
+        <!-- أيقونة تليجرام مع تأثير النبض -->
+        <div class="logo-wrapper">
+            <div class="pulse-ring"></div>
+            <i class="fab fa-telegram"></i>
+        </div>
+
+        <h1 class="loading-text">جاري تحويلك إلى البوت</h1>
+        <p class="sub-text">يرجى الانتظار لحظة، سيتم فتح تليجرام تلقائياً</p>
+
+        <!-- شريط التقدم البصري -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        // رابط البوت الخاص بك
+        const BOT_URL = "https://t.me/sayouda220309_bot";
+        
+        // مدة الانتظار (3 ثوانٍ لضمان رؤية الأنيميشن)
+        const DELAY_TIME = 3000; 
+
+        const progressBar = document.getElementById('progress-bar');
+        let width = 0;
+
+        // تحريك شريط التقدم بشكل سلس
+        const interval = setInterval(() => {
+            if (width >= 100) {
+                clearInterval(interval);
+            } else {
+                width += 1; // زيادة تدريجية
+                progressBar.style.width = width + '%';
+            }
+        }, DELAY_TIME / 100);
+
+        // تنفيذ عملية التحويل التلقائي
+        setTimeout(() => {
+            // استخدام replace لمنع المستخدم من العودة لصفحة التحميل عند الضغط على زر الرجوع
+            window.location.replace(BOT_URL);
+        }, DELAY_TIME);
+    </script>
+</body>
+</html>
