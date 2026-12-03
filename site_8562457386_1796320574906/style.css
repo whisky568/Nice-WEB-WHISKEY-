@@ -1,0 +1,105 @@
+:root {
+    --tg-blue: #24A1DE;
+    --bg-dark: #0f172a;
+    --text-white: #ffffff;
+    --text-gray: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: var(--text-white);
+    overflow: hidden;
+}
+
+.loader-container {
+    text-align: center;
+    width: 85%;
+    max-width: 400px;
+}
+
+/* تأثير النبض حول الأيقونة */
+.logo-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-wrapper i {
+    font-size: 55px;
+    color: var(--tg-blue);
+    z-index: 2;
+}
+
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--tg-blue);
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: pulse-animation 2s infinite;
+    z-index: 1;
+}
+
+@keyframes pulse-animation {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.6;
+    }
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* النصوص */
+.loading-text {
+    font-size: 24px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.sub-text {
+    color: var(--text-gray);
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* شريط التقدم */
+.progress-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #24A1DE, #00d2ff);
+    border-radius: 10px;
+    transition: width 0.1s linear;
+}
+
+/* تحسينات الموبايل */
+@media (max-width: 480px) {
+    .loading-text { font-size: 22px; }
+    .sub-text { font-size: 14px; }
+}
