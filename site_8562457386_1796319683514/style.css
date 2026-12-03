@@ -1,0 +1,215 @@
+:root {
+    --tg-blue: #2481cc;
+    --tg-bg: #ffffff;
+    --tg-sidebar-bg: #ffffff;
+    --tg-chat-bg: #e7ebf0;
+    --tg-text: #222222;
+    --tg-gray: #707579;
+    --tg-message-out: #effdde;
+    --tg-message-in: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1400px;
+    height: 95vh;
+    display: flex;
+    background: var(--tg-bg);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 350px;
+    border-left: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    background: var(--tg-sidebar-bg);
+}
+
+.sidebar-header {
+    padding: 15px;
+}
+
+.search-bar {
+    background: #f1f1f1;
+    padding: 10px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    margin-right: 10px;
+    outline: none;
+    width: 100%;
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.chat-item {
+    display: flex;
+    padding: 12px 15px;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-item:hover {
+    background: #f4f4f4;
+}
+
+.chat-item.active {
+    background: var(--tg-blue);
+    color: white;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-left: 15px;
+    object-fit: cover;
+}
+
+.chat-info h4 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.chat-info p {
+    font-size: 13px;
+    color: var(--tg-gray);
+}
+
+.chat-item.active .chat-info p {
+    color: #e0e0e0;
+}
+
+/* Chat Area Styles */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); /* Telegram Pattern */
+    background-color: var(--tg-chat-bg);
+}
+
+.chat-header {
+    padding: 10px 20px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.status {
+    font-size: 12px;
+    color: var(--tg-blue);
+    display: block;
+}
+
+.header-icons i {
+    margin-right: 15px;
+    color: var(--tg-gray);
+    cursor: pointer;
+}
+
+.messages-container {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.welcome-screen {
+    text-align: center;
+    margin-top: 100px;
+    color: var(--tg-gray);
+}
+
+.welcome-screen i {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+/* Message Bubbles */
+.message {
+    max-width: 60%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    position: relative;
+    line-height: 1.4;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: var(--tg-message-out);
+    border-bottom-right-radius: 2px;
+}
+
+.message.received {
+    align-self: flex-start;
+    background: var(--tg-message-in);
+    border-bottom-left-radius: 2px;
+}
+
+/* Input Area */
+.chat-input-area {
+    padding: 15px 20px;
+    background: white;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-input-area input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.chat-input-area i {
+    font-size: 20px;
+    color: var(--tg-gray);
+    cursor: pointer;
+}
+
+#sendBtn {
+    background: none;
+    border: none;
+    color: var(--tg-blue);
+    font-size: 20px;
+    cursor: pointer;
+}
