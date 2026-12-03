@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجري الحديث | Modern Store</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- إضافة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- الهيدر (Header) -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <h1><i class="fas fa-shopping-bag"></i> متجري</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">المنتجات</a></li>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الترحيب (Hero Section) -->
+    <section class="hero">
+        <div class="container">
+            <h2>اكتشف أحدث المنتجات العصرية</h2>
+            <p>جودة عالية، أسعار منافسة، وتوصيل سريع حتى باب منزلك.</p>
+            <a href="#products" class="btn">تسوق الآن</a>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات (Products Section) -->
+    <section id="products" class="products-section container">
+        <h3 class="section-title">منتجاتنا المميزة</h3>
+        <div class="products-grid" id="products-container">
+            <!-- سيتم توليد المنتجات بواسطة JavaScript -->
+        </div>
+    </section>
+
+    <!-- الفوتر (Footer) -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2023 | تصميم متجري</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
